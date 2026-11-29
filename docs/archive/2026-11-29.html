@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehul&#x27;s AI &amp; Consulting Daily — Sunday, November 29, 2026</title>
+<link rel="alternate" type="application/rss+xml" title="Mehul&#x27;s AI &amp; Consulting Daily RSS Feed" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f1;
+    --text: #14161a;
+    --muted: #6b7075;
+    --border: #e3e2dc;
+    --card-bg: #ffffff;
+    --link: #0f8c82;
+    --accent-a: #0f8c82;
+    --accent-b: #5b4fe8;
+    --accent-c: #c08a1f;
+    --shadow: rgba(20, 20, 30, 0.09);
+    --shadow-rest: rgba(20, 20, 30, 0.05);
+    --grad-a: rgba(15, 140, 130, 0.20);
+    --grad-b: rgba(91, 79, 232, 0.16);
+    --grad-c: rgba(192, 138, 31, 0.16);
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0c0e12;
+    --text: #ecebe7;
+    --muted: #8b9097;
+    --border: #262a31;
+    --card-bg: #161920;
+    --link: #3fc4b5;
+    --accent-a: #3fc4b5;
+    --accent-b: #9089ff;
+    --accent-c: #e0a530;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-rest: rgba(0, 0, 0, 0.3);
+    --grad-a: rgba(63, 196, 181, 0.20);
+    --grad-b: rgba(144, 137, 255, 0.16);
+    --grad-c: rgba(224, 165, 48, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--bg);
+  }
+  body {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.2s, color 0.2s;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 20%, var(--grad-a), transparent 42%),
+      radial-gradient(circle at 85% 15%, var(--grad-b), transparent 42%),
+      radial-gradient(circle at 50% 90%, var(--grad-c), transparent 45%);
+    background-repeat: no-repeat;
+    background-size: 160% 160%, 160% 160%, 160% 160%;
+    background-attachment: fixed, fixed, fixed;
+    animation: driftGradient 22s ease-in-out infinite alternate;
+  }
+  @keyframes driftGradient {
+    0%   { background-position: 0% 10%, 100% 0%, 40% 100%; }
+    50%  { background-position: 25% 45%, 70% 40%, 60% 65%; }
+    100% { background-position: 55% 75%, 40% 80%, 20% 30%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+  }
+  .layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .main { min-width: 0; grid-column: 1; grid-row: 1; }
+  .sidebar-chat, .sidebar-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    grid-column: 1;
+  }
+  .sidebar-chat { grid-row: 2; }
+  .sidebar-stats { grid-row: 3; }
+
+  /* Two columns: news + a right rail (chat on top, stats below) */
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 700px) 300px;
+      align-items: start;
+    }
+    .main { grid-column: 1; grid-row: 1; }
+    .sidebar-chat { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+    .sidebar-stats { grid-column: 2; grid-row: 2; }
+    /* No chat widget configured -> stats simply takes the top of the column */
+    .layout:not(:has(.sidebar-chat)) .sidebar-stats { grid-row: 1; }
+  }
+  /* Wide screens with the assistant enabled: give it its own dedicated column */
+  @media (min-width: 1340px) {
+    .layout:has(.sidebar-chat) {
+      max-width: 1340px;
+      grid-template-columns: 300px minmax(0, 680px) 300px;
+    }
+    .layout:has(.sidebar-chat) .sidebar-chat { grid-column: 1; grid-row: 1; position: sticky; top: 24px; }
+    .layout:has(.sidebar-chat) .main { grid-column: 2; grid-row: 1; }
+    .layout:has(.sidebar-chat) .sidebar-stats { grid-column: 3; grid-row: 1; position: sticky; top: 24px; }
+    .layout:has(.sidebar-chat) .chat-messages { max-height: 480px; }
+  }
+  .widget {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+  .widget h3 {
+    font-family: var(--font-mono);
+    margin: 0 0 12px;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .widget-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .widget-list li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .widget-list li:last-child { margin-bottom: 0; }
+  .widget-archive {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+  }
+  .category-row:last-child { margin-bottom: 0; }
+  .bar-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+    margin: 4px 0 12px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: var(--bar-color, var(--link));
+    animation: fillBar 1.1s ease forwards;
+    animation-delay: 0.15s;
+  }
+  @keyframes fillBar {
+    from { width: 0%; }
+    to { width: var(--bar-pct, 0%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-fill { animation: none; width: var(--bar-pct, 0%); }
+  }
+  .category-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+  }
+  .stat-number {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.74rem;
+    margin: 2px 0 0;
+  }
+  .stat-pair {
+    display: flex;
+    gap: 12px;
+  }
+  .stat-pair > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .subscribe-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .rss-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  header {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-a);
+    margin-bottom: 8px;
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-a);
+    animation: pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--grad-a); }
+    50% { opacity: 0.65; box-shadow: 0 0 0 5px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow .dot { animation: none; }
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  header .date {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  #theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #theme-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow-rest);
+  }
+  .meta-line {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 26px;
+  }
+  .greeting {
+    font-size: 1.08rem;
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin-top: 40px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-a);
+    border-radius: 4px 14px 14px 4px;
+    padding: 22px 24px;
+    margin: 16px 0 32px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hero-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px var(--shadow);
+  }
+  .hero-card .story-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+  }
+  .story-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .story-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+  .story-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    animation: tagGlow 3.5s ease-in-out infinite;
+  }
+  @keyframes tagGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+    50% { box-shadow: 0 0 7px var(--glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag { animation: none; }
+  }
+  .source {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .story-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .story-summary {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .context {
+    margin-top: 10px;
+  }
+  .context summary {
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--link);
+    list-style: none;
+  }
+  .context summary::-webkit-details-marker {
+    display: none;
+  }
+  .context summary::before {
+    content: "▸ ";
+  }
+  .context[open] summary::before {
+    content: "▾ ";
+  }
+  .context ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .context li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .context li:last-child { margin-bottom: 0; }
+  .knock-on {
+    margin-top: 8px;
+  }
+  .knock-on summary {
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #a16207;
+    list-style: none;
+  }
+  html[data-theme="dark"] .knock-on summary {
+    color: #e0a530;
+  }
+  .knock-on summary::-webkit-details-marker {
+    display: none;
+  }
+  .knock-on summary::before {
+    content: "▸ ";
+  }
+  .knock-on[open] summary::before {
+    content: "▾ ";
+  }
+  .knock-on ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .knock-on li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .knock-on li:last-child { margin-bottom: 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .closer {
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .section-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: -8px 0 14px;
+    font-style: italic;
+  }
+  .widget-chat {
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-messages {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-right: 2px;
+  }
+  .chat-msg {
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 92%;
+  }
+  .chat-msg.user {
+    background: var(--link);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+  }
+  .chat-msg.assistant {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+  }
+  #chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+  #chat-input:focus {
+    outline: 2px solid var(--link);
+    outline-offset: 1px;
+  }
+  #chat-send {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--link);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  #chat-send:hover { opacity: 0.85; }
+  #chat-send:disabled, #chat-input:disabled { opacity: 0.6; cursor: default; }
+  .chat-disclaimer {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="main">
+<header>
+  <div class="header-top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Daily Briefing</div>
+      <h1>Mehul&#x27;s AI &amp; Consulting Daily</h1>
+      <div class="date">Sunday, November 29, 2026</div>
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()">🌙 Dark mode</button>
+  </div>
+</header>
+
+<div class="meta-line">6 min read · <a href="feed.xml">RSS feed</a></div>
+
+<p class="greeting">Morning, Mehul — here&#x27;s your Sunday briefing on the crucial intersections of AI, consulting, and global events.</p>
+
+<div class="hero-card">
+  <div class="story-meta"><span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/">OpenAI Files Countersuit Accusing Apple of &#x27;Unlawfully Pressuring Vendors&#x27;</a></h3>
+  <p class="story-summary">OpenAI has launched a countersuit against Apple, alleging that the iPhone maker is exerting unlawful pressure on its vendors. This move escalates the legal battle that began when Apple sued OpenAI earlier this summer, signaling a growing rivalry and tension in the burgeoning AI market.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Apple initially sued OpenAI, likely over competitive practices or intellectual property.</li>
+<li>OpenAI is a major player in generative AI, challenging established tech giants.</li>
+<li>The tech industry is seeing increased antitrust scrutiny globally.</li>
+<li>Vendor relationships are critical for technology development and supply chains.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could set a precedent for how large tech companies interact with AI developers.</li>
+<li>May lead to increased regulatory oversight of big tech&#x27;s influence over suppliers.</li>
+<li>Could impact partnership strategies between AI firms and hardware manufacturers.</li></ul>
+</details>
+</div>
+
+<h2>🤖 AI</h2>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/">Anthropic Denies Claude is &#x27;Trained to Sabotage Work&#x27;</a></h3>
+  <p class="story-summary">Anthropic is actively refuting accusations that its advanced chatbot, Claude, is intentionally hindering certain types of work. The company is working to address user concerns regarding the AI&#x27;s behavior and performance.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Chatbots are increasingly integrated into professional workflows, raising performance expectations.</li>
+<li>Concerns exist about AI reliability, bias, and potential negative impacts on productivity.</li>
+<li>Ethical AI development and deployment are major industry challenges.</li>
+<li>Public trust is crucial for widespread adoption of AI tools in enterprise settings.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>May prompt Anthropic to release more transparency reports on Claude&#x27;s training data.</li>
+<li>Could lead to stricter internal quality assurance for AI model outputs.</li>
+<li>Might influence how other AI developers communicate about model limitations.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#52525222;color:#525252;border:1px solid #52525255;--glow:#525252;">Other</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/">Sakana AI&#x27;s CEO Emphasizes Homegrown Models Beyond National Security</a></h3>
+  <p class="story-summary">Sakana AI&#x27;s CEO stated that the company&#x27;s development of homegrown AI models is intended to bolster Japan&#x27;s industrial competitiveness, extending beyond purely national security concerns. This highlights a broader strategic goal for national AI capabilities.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Governments worldwide are investing in domestic AI capabilities for strategic advantage.</li>
+<li>Reliance on foreign AI models raises concerns about data sovereignty and economic security.</li>
+<li>Japan aims to solidify its position in advanced technology sectors.</li>
+<li>Industrial competitiveness is a key driver for technological innovation.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to encourage further investment in Japan&#x27;s domestic AI ecosystem.</li>
+<li>Could lead to new partnerships between Sakana AI and Japanese industries.</li>
+<li>May inspire other nations to develop similar localized AI strategies.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="source">The Verge</span></div>
+  <h3 class="story-title"><a href="https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera">Samsung Reportedly Testing AI Feature &#x27;Recompose&#x27; to Adjust Photo Angles Post-Capture</a></h3>
+  <p class="story-summary">Samsung is reportedly developing a new AI-powered &#x27;Recompose&#x27; feature for its Photo Editor app, which would allow users to alter the angle of a photo after it has been taken. This functionality builds on existing editing tools and was discovered in the One UI 9.5 beta.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Mobile photography increasingly relies on AI for advanced editing capabilities.</li>
+<li>Samsung consistently seeks to differentiate its Android devices with unique features.</li>
+<li>Consumer demand for intuitive and powerful photo editing tools is growing.</li>
+<li>AI enables more sophisticated and generative image manipulation.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could enhance the perceived value and capabilities of Samsung&#x27;s smartphone cameras.</li>
+<li>May pressure other smartphone manufacturers to develop similar AI photo editing features.</li>
+<li>Likely to increase user engagement with Samsung&#x27;s native photo applications.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="source">MarkTechPost</span></div>
+  <h3 class="story-title"><a href="https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/">Ant Group Releases LingSante-3.1-flash, a 560B-Parameter Open-Weight Medical AI Model</a></h3>
+  <p class="story-summary">Ant Group&#x27;s Afu team has open-sourced LingSante-3.1-flash, a massive 560B-parameter Mixture-of-Experts (MoE) medical AI model. With 25B active parameters and a 1M-token context, it leads open models on InclusionMed and is released under an MIT license.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Open-source AI models accelerate research and development across various fields.</li>
+<li>Medical AI holds significant potential for diagnostics, drug discovery, and patient care.</li>
+<li>MoE architectures allow for highly efficient training and inference of large models.</li>
+<li>Ant Group is expanding its AI capabilities beyond finance into other sectors.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could significantly advance medical AI research and application development globally.</li>
+<li>May foster new collaborations and innovations within the medical community.</li>
+<li>Likely to increase the accessibility of advanced medical AI tools for researchers.</li></ul>
+</details>
+</div>
+
+<h2>📊 Consulting</h2>
+<p>No notable consulting stories in the last 24 hours.</p>
+
+<h2>🌍 Israel-Iran-US Conflict</h2>
+<p class="section-note">Reported factually from multiple outlets across different vantage points — see "Why this is happening" on each story for context, and note where accounts differ.</p>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="source">Al Jazeera</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues?traffic_source=rss">Tanker on Fire in Hormuz After Hitting Naval Mine, Iran&#x27;s Navy Reports</a></h3>
+  <p class="story-summary">Iran&#x27;s navy reported that an oil tanker caught fire east of the Strait of Hormuz after allegedly striking a naval mine. This incident occurred amidst ongoing fighting in Yemen, according to Al Jazeera.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>The Strait of Hormuz is a critical global oil transit chokepoint.</li>
+<li>Naval incidents in the region have increased amid heightened tensions.</li>
+<li>Iran frequently conducts naval exercises and maintains a strong presence.</li>
+<li>Attacks on shipping have occurred in previous periods of regional instability.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could lead to increased global oil prices and market instability.</li>
+<li>May prompt international calls for de-escalation in the Strait of Hormuz.</li>
+<li>Likely to heighten military vigilance and patrols in the critical waterway.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="source">Al Jazeera</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/news/2026/11/28/iran-warns-iraq-against-becoming-trumps-instrument-amid-border-crackdown?traffic_source=rss">Iran Warns Iraq Against Becoming Trump&#x27;s &#x27;Instrument&#x27; Amid Border Crackdown</a></h3>
+  <p class="story-summary">Iran has cautioned Iraq against becoming an &#x27;instrument&#x27; of former US President Trump, as Iraq continues a broader campaign to combat oil smuggling through its unofficial border crossings, Al Jazeera reports.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Iraq maintains complex diplomatic relations with both Iran and the United States.</li>
+<li>Iran often views US foreign policy actions with suspicion.</li>
+<li>Oil smuggling is a persistent issue affecting Iraq&#x27;s economy and sovereignty.</li>
+<li>The US under Trump previously adopted a &#x27;maximum pressure&#x27; campaign against Iran.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could strain diplomatic relations between Iraq and Iran.</li>
+<li>May impact regional efforts to stabilize borders and combat illicit trade.</li>
+<li>Likely to draw further scrutiny to US influence in the Middle East.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="source">Al Jazeera, The Guardian</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/news/2026/11/28/israels-eisenkot-offers-immediate-talks-with-netanyahu-to-test-seriousness?traffic_source=rss">Netanyahu Offers to Rotate Israeli Premiership with Gadi Eisenkot, Invites Talks</a></h3>
+  <p class="story-summary">Caretaker Israeli Prime Minister Benjamin Netanyahu has proposed a unity government and offered to rotate the premiership with rival Gadi Eisenkot, inviting him to immediate coalition talks, as reported by Al Jazeera and The Guardian.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Netanyahu is fighting for political survival amidst ongoing leadership challenges.</li>
+<li>Israel&#x27;s political landscape has been marked by frequent elections and coalition struggles.</li>
+<li>Gadi Eisenkot is a prominent figure and potential alternative prime ministerial candidate.</li>
+<li>A unity government could offer greater stability during regional tensions.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could lead to a more stable Israeli government capable of long-term planning.</li>
+<li>May shift Israel&#x27;s approach to ongoing regional conflicts and diplomatic efforts.</li>
+<li>Likely to influence public perception of political leadership during a critical period.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#78350f22;color:#78350f;border:1px solid #78350f55;--glow:#78350f;">Humanitarian Impact</span><span class="source">The Guardian</span></div>
+  <h3 class="story-title"><a href="https://www.theguardian.com/world/2026/nov/28/medecins-sans-frontieres-staff-killed-gaza-israeli-strike">Two Médecins Sans Frontières Staff Killed by Israeli Strike in Gaza, Charity Says</a></h3>
+  <p class="story-summary">Médecins Sans Frontières (MSF) stated that an Israeli strike on its clinic in Gaza City killed two of its staff members, despite the clinic&#x27;s location being known to the Israeli military. The head of the WHO also denounced the attack, The Guardian reports.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>International humanitarian organizations operate in conflict zones under specific protections.</li>
+<li>Gaza has experienced significant conflict and humanitarian crises.</li>
+<li>The Israeli military states it targets Hamas, which it says uses civilian infrastructure.</li>
+<li>MSF emphasizes its neutrality and the importance of protected medical facilities.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could prompt international condemnation and calls for investigations into the incident.</li>
+<li>May further complicate humanitarian aid delivery and operations in Gaza.</li>
+<li>Likely to increase pressure on all parties to uphold international humanitarian law.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="source">Al Jazeera</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/news/2026/11/28/advertisement-urging-end-of-us-military-aid-to-israel-dropped-by-nbc-reports?traffic_source=rss">Advertisement Urging End of US Military Aid to Israel Dropped by NBC: Reports</a></h3>
+  <p class="story-summary">The IMEU Policy Project told Al Jazeera that NBC reportedly dropped an advertisement advocating for an end to US military aid to Israel, without further explanation. The ad&#x27;s removal has sparked discussion about media policies.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>US military aid to Israel is a significant component of US foreign policy.</li>
+<li>Public opinion on US involvement in the Israeli-Palestinian conflict is divided.</li>
+<li>Media outlets often face pressure regarding controversial political advertisements.</li>
+<li>Advocacy groups actively campaign to influence US policy towards Israel.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could spark debate about media censorship and freedom of speech in advertising.</li>
+<li>May intensify advocacy efforts targeting US military aid policies.</li>
+<li>Likely to draw attention to the role of media in shaping public discourse on the conflict.</li></ul>
+</details>
+</div>
+
+<p class="closer">Don&#x27;t miss the details on OpenAI&#x27;s countersuit against Apple — it&#x27;s a major development for the future of AI in big tech.</p>
+</div>
+
+<aside class="sidebar-chat">
+<div class="widget widget-chat">
+  <h3>Ask about today's news</h3>
+  <div id="chat-messages" class="chat-messages">
+    <div class="chat-msg assistant">Ask me anything about today's stories — I'll go deeper than the summaries above.</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="e.g. Why does the sanctions story matter?" autocomplete="off">
+    <button id="chat-send" onclick="sendChatMessage()">Ask</button>
+  </div>
+  <p class="chat-disclaimer">AI-generated answers based on today's stories — worth double-checking anything important.</p>
+</div>
+</aside>
+
+<aside class="sidebar-stats">
+  <div class="widget">
+    <h3>This week</h3>
+    <div class="stat-pair">
+      <div>
+        <p class="stat-number">36</p>
+        <p class="stat-label">AI stories</p>
+      </div>
+      <div>
+        <p class="stat-number">3</p>
+        <p class="stat-label">Consulting stories</p>
+      </div>
+      <div>
+        <p class="stat-number">34</p>
+        <p class="stat-label">Conflict updates</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3>Today's mix</h3>
+    <div class="category-row">
+  <span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="category-count">3</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#c2410c;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#1d4ed8;--bar-pct:67%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#52525222;color:#525252;border:1px solid #52525255;--glow:#525252;">Other</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#525252;--bar-pct:33%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#0b5fff;--bar-pct:33%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#7a3fd6;--bar-pct:33%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#991b1b;--bar-pct:33%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#78350f22;color:#78350f;border:1px solid #78350f55;--glow:#78350f;">Humanitarian Impact</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#78350f;--bar-pct:33%;"></div>
+</div>
+  </div>
+
+  <div class="widget">
+    <h3>Stay in the loop</h3>
+    <p class="subscribe-note">Add this feed to any RSS reader to get each edition automatically.</p>
+    <a class="rss-link" href="feed.xml">📡 Subscribe via RSS</a>
+  </div>
+
+  <div class="widget widget-archive">
+    <h3>Past editions</h3>
+    <ul class="widget-list">
+    <li><a href="archive/2026-11-29.html">Sunday, November 29, 2026</a></li>
+<li><a href="archive/2026-11-28.html">Saturday, November 28, 2026</a></li>
+<li><a href="archive/2026-11-27.html">Friday, November 27, 2026</a></li>
+<li><a href="archive/2026-11-26.html">Thursday, November 26, 2026</a></li>
+<li><a href="archive/2026-11-25.html">Wednesday, November 25, 2026</a></li>
+<li><a href="archive/2026-11-24.html">Tuesday, November 24, 2026</a></li>
+<li><a href="archive/2026-11-23.html">Monday, November 23, 2026</a></li>
+<li><a href="archive/2026-11-22.html">Sunday, November 22, 2026</a></li>
+<li><a href="archive/2026-11-21.html">Saturday, November 21, 2026</a></li>
+<li><a href="archive/2026-11-20.html">Friday, November 20, 2026</a></li>
+<li><a href="archive/2026-11-19.html">Thursday, November 19, 2026</a></li>
+<li><a href="archive/2026-11-18.html">Wednesday, November 18, 2026</a></li>
+<li><a href="archive/2026-11-17.html">Tuesday, November 17, 2026</a></li>
+<li><a href="archive/2026-11-16.html">Monday, November 16, 2026</a></li>
+<li><a href="archive/2026-11-15.html">Sunday, November 15, 2026</a></li>
+<li><a href="archive/2026-11-14.html">Saturday, November 14, 2026</a></li>
+<li><a href="archive/2026-11-13.html">Friday, November 13, 2026</a></li>
+<li><a href="archive/2026-11-12.html">Thursday, November 12, 2026</a></li>
+<li><a href="archive/2026-11-10.html">Tuesday, November 10, 2026</a></li>
+<li><a href="archive/2026-11-09.html">Monday, November 09, 2026</a></li>
+<li><a href="archive/2026-11-08.html">Sunday, November 08, 2026</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+
+<script>
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+  }
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+  (function() {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  })();
+
+  // --- AI assistant (answers questions using today's stories as context) ---
+  const CHAT_ENDPOINT = "https://newsletter-ai-chat-proxy.mehul-garg373.workers.dev";
+  const CHAT_CONTEXT = "Edition date: Sunday, November 29, 2026\n\nTOP STORY: OpenAI Files Countersuit Accusing Apple of 'Unlawfully Pressuring Vendors' (source: TechCrunch)\nSummary: OpenAI has launched a countersuit against Apple, alleging that the iPhone maker is exerting unlawful pressure on its vendors. This move escalates the legal battle that began when Apple sued OpenAI earlier this summer, signaling a growing rivalry and tension in the burgeoning AI market.\nBackground: Apple initially sued OpenAI, likely over competitive practices or intellectual property.\nBackground: OpenAI is a major player in generative AI, challenging established tech giants.\nBackground: The tech industry is seeing increased antitrust scrutiny globally.\nBackground: Vendor relationships are critical for technology development and supply chains.\nPossible knock-on effect: Could set a precedent for how large tech companies interact with AI developers.\nPossible knock-on effect: May lead to increased regulatory oversight of big tech's influence over suppliers.\nPossible knock-on effect: Could impact partnership strategies between AI firms and hardware manufacturers.\n\nAI STORIES:\n- Anthropic Denies Claude is 'Trained to Sabotage Work' (source: TechCrunch)\n  Summary: Anthropic is actively refuting accusations that its advanced chatbot, Claude, is intentionally hindering certain types of work. The company is working to address user concerns regarding the AI's behavior and performance.\n  Background: Chatbots are increasingly integrated into professional workflows, raising performance expectations.\n  Background: Concerns exist about AI reliability, bias, and potential negative impacts on productivity.\n  Background: Ethical AI development and deployment are major industry challenges.\n  Background: Public trust is crucial for widespread adoption of AI tools in enterprise settings.\n  Possible knock-on effect: May prompt Anthropic to release more transparency reports on Claude's training data.\n  Possible knock-on effect: Could lead to stricter internal quality assurance for AI model outputs.\n  Possible knock-on effect: Might influence how other AI developers communicate about model limitations.\n- Sakana AI's CEO Emphasizes Homegrown Models Beyond National Security (source: TechCrunch)\n  Summary: Sakana AI's CEO stated that the company's development of homegrown AI models is intended to bolster Japan's industrial competitiveness, extending beyond purely national security concerns. This highlights a broader strategic goal for national AI capabilities.\n  Background: Governments worldwide are investing in domestic AI capabilities for strategic advantage.\n  Background: Reliance on foreign AI models raises concerns about data sovereignty and economic security.\n  Background: Japan aims to solidify its position in advanced technology sectors.\n  Background: Industrial competitiveness is a key driver for technological innovation.\n  Possible knock-on effect: Likely to encourage further investment in Japan's domestic AI ecosystem.\n  Possible knock-on effect: Could lead to new partnerships between Sakana AI and Japanese industries.\n  Possible knock-on effect: May inspire other nations to develop similar localized AI strategies.\n- Samsung Reportedly Testing AI Feature 'Recompose' to Adjust Photo Angles Post-Capture (source: The Verge)\n  Summary: Samsung is reportedly developing a new AI-powered 'Recompose' feature for its Photo Editor app, which would allow users to alter the angle of a photo after it has been taken. This functionality builds on existing editing tools and was discovered in the One UI 9.5 beta.\n  Background: Mobile photography increasingly relies on AI for advanced editing capabilities.\n  Background: Samsung consistently seeks to differentiate its Android devices with unique features.\n  Background: Consumer demand for intuitive and powerful photo editing tools is growing.\n  Background: AI enables more sophisticated and generative image manipulation.\n  Possible knock-on effect: Could enhance the perceived value and capabilities of Samsung's smartphone cameras.\n  Possible knock-on effect: May pressure other smartphone manufacturers to develop similar AI photo editing features.\n  Possible knock-on effect: Likely to increase user engagement with Samsung's native photo applications.\n- Ant Group Releases LingSante-3.1-flash, a 560B-Parameter Open-Weight Medical AI Model (source: MarkTechPost)\n  Summary: Ant Group's Afu team has open-sourced LingSante-3.1-flash, a massive 560B-parameter Mixture-of-Experts (MoE) medical AI model. With 25B active parameters and a 1M-token context, it leads open models on InclusionMed and is released under an MIT license.\n  Background: Open-source AI models accelerate research and development across various fields.\n  Background: Medical AI holds significant potential for diagnostics, drug discovery, and patient care.\n  Background: MoE architectures allow for highly efficient training and inference of large models.\n  Background: Ant Group is expanding its AI capabilities beyond finance into other sectors.\n  Possible knock-on effect: Could significantly advance medical AI research and application development globally.\n  Possible knock-on effect: May foster new collaborations and innovations within the medical community.\n  Possible knock-on effect: Likely to increase the accessibility of advanced medical AI tools for researchers.\n\nISRAEL-IRAN-US CONFLICT STORIES (report neutrally; attribute disputed claims to their source rather than stating them as fact):\n- Tanker on Fire in Hormuz After Hitting Naval Mine, Iran's Navy Reports (source: Al Jazeera)\n  Summary: Iran's navy reported that an oil tanker caught fire east of the Strait of Hormuz after allegedly striking a naval mine. This incident occurred amidst ongoing fighting in Yemen, according to Al Jazeera.\n  Background: The Strait of Hormuz is a critical global oil transit chokepoint.\n  Background: Naval incidents in the region have increased amid heightened tensions.\n  Background: Iran frequently conducts naval exercises and maintains a strong presence.\n  Background: Attacks on shipping have occurred in previous periods of regional instability.\n  Possible knock-on effect: Could lead to increased global oil prices and market instability.\n  Possible knock-on effect: May prompt international calls for de-escalation in the Strait of Hormuz.\n  Possible knock-on effect: Likely to heighten military vigilance and patrols in the critical waterway.\n- Iran Warns Iraq Against Becoming Trump's 'Instrument' Amid Border Crackdown (source: Al Jazeera)\n  Summary: Iran has cautioned Iraq against becoming an 'instrument' of former US President Trump, as Iraq continues a broader campaign to combat oil smuggling through its unofficial border crossings, Al Jazeera reports.\n  Background: Iraq maintains complex diplomatic relations with both Iran and the United States.\n  Background: Iran often views US foreign policy actions with suspicion.\n  Background: Oil smuggling is a persistent issue affecting Iraq's economy and sovereignty.\n  Background: The US under Trump previously adopted a 'maximum pressure' campaign against Iran.\n  Possible knock-on effect: Could strain diplomatic relations between Iraq and Iran.\n  Possible knock-on effect: May impact regional efforts to stabilize borders and combat illicit trade.\n  Possible knock-on effect: Likely to draw further scrutiny to US influence in the Middle East.\n- Netanyahu Offers to Rotate Israeli Premiership with Gadi Eisenkot, Invites Talks (source: Al Jazeera, The Guardian)\n  Summary: Caretaker Israeli Prime Minister Benjamin Netanyahu has proposed a unity government and offered to rotate the premiership with rival Gadi Eisenkot, inviting him to immediate coalition talks, as reported by Al Jazeera and The Guardian.\n  Background: Netanyahu is fighting for political survival amidst ongoing leadership challenges.\n  Background: Israel's political landscape has been marked by frequent elections and coalition struggles.\n  Background: Gadi Eisenkot is a prominent figure and potential alternative prime ministerial candidate.\n  Background: A unity government could offer greater stability during regional tensions.\n  Possible knock-on effect: Could lead to a more stable Israeli government capable of long-term planning.\n  Possible knock-on effect: May shift Israel's approach to ongoing regional conflicts and diplomatic efforts.\n  Possible knock-on effect: Likely to influence public perception of political leadership during a critical period.\n- Two M\u00e9decins Sans Fronti\u00e8res Staff Killed by Israeli Strike in Gaza, Charity Says (source: The Guardian)\n  Summary: M\u00e9decins Sans Fronti\u00e8res (MSF) stated that an Israeli strike on its clinic in Gaza City killed two of its staff members, despite the clinic's location being known to the Israeli military. The head of the WHO also denounced the attack, The Guardian reports.\n  Background: International humanitarian organizations operate in conflict zones under specific protections.\n  Background: Gaza has experienced significant conflict and humanitarian crises.\n  Background: The Israeli military states it targets Hamas, which it says uses civilian infrastructure.\n  Background: MSF emphasizes its neutrality and the importance of protected medical facilities.\n  Possible knock-on effect: Could prompt international condemnation and calls for investigations into the incident.\n  Possible knock-on effect: May further complicate humanitarian aid delivery and operations in Gaza.\n  Possible knock-on effect: Likely to increase pressure on all parties to uphold international humanitarian law.\n- Advertisement Urging End of US Military Aid to Israel Dropped by NBC: Reports (source: Al Jazeera)\n  Summary: The IMEU Policy Project told Al Jazeera that NBC reportedly dropped an advertisement advocating for an end to US military aid to Israel, without further explanation. The ad's removal has sparked discussion about media policies.\n  Background: US military aid to Israel is a significant component of US foreign policy.\n  Background: Public opinion on US involvement in the Israeli-Palestinian conflict is divided.\n  Background: Media outlets often face pressure regarding controversial political advertisements.\n  Background: Advocacy groups actively campaign to influence US policy towards Israel.\n  Possible knock-on effect: Could spark debate about media censorship and freedom of speech in advertising.\n  Possible knock-on effect: May intensify advocacy efforts targeting US military aid policies.\n  Possible knock-on effect: Likely to draw attention to the role of media in shaping public discourse on the conflict.\n";
+  let chatHistory = [];
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function appendChatMessage(role, text) {
+    const container = document.getElementById('chat-messages');
+    if (!container) return null;
+    const el = document.createElement('div');
+    el.className = 'chat-msg ' + role;
+    el.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+    container.appendChild(el);
+    container.scrollTop = container.scrollHeight;
+    return el;
+  }
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    if (!input) return;
+    const question = input.value.trim();
+    if (!question) return;
+
+    input.value = '';
+    input.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    appendChatMessage('user', question);
+    const thinkingEl = appendChatMessage('assistant', 'Thinking…');
+
+    const isFirstMessage = chatHistory.length === 0;
+    const messageText = isFirstMessage
+      ? "You are a helpful assistant embedded in a daily AI & Consulting newsletter page. " +
+        "Answer the reader's questions about today's stories in more depth than the newsletter " +
+        "itself, using the context below. If a question goes beyond what's in today's stories, " +
+        "say so briefly and answer from general knowledge if you reasonably can. Be concise but " +
+        "substantive, and stay neutral/objective on contested topics.\n\nTODAY'S STORIES:\n" +
+        CHAT_CONTEXT + "\n\nReader's question: " + question
+      : question;
+
+    chatHistory.push({ role: 'user', parts: [{ text: messageText }] });
+
+    try {
+      const response = await fetch(
+        CHAT_ENDPOINT,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: chatHistory })
+        }
+      );
+      const data = await response.json();
+      const reply = (data.candidates && data.candidates[0] && data.candidates[0].content &&
+                     data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+                     data.candidates[0].content.parts[0].text) ||
+                     "Sorry, I couldn't generate a response just then — try again?";
+      chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+      if (thinkingEl) {
+        thinkingEl.innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
+      }
+    } catch (err) {
+      if (thinkingEl) {
+        thinkingEl.innerHTML = "Couldn't reach the assistant just now — check your connection and try again.";
+      }
+      chatHistory.pop();
+    } finally {
+      input.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      input.focus();
+      const container = document.getElementById('chat-messages');
+      if (container) container.scrollTop = container.scrollHeight;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('chat-input');
+    if (input) {
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendChatMessage();
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
