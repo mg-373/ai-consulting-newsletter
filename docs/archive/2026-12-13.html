@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehul&#x27;s AI &amp; Consulting Daily — Sunday, December 13, 2026</title>
+<link rel="alternate" type="application/rss+xml" title="Mehul&#x27;s AI &amp; Consulting Daily RSS Feed" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f1;
+    --text: #14161a;
+    --muted: #6b7075;
+    --border: #e3e2dc;
+    --card-bg: #ffffff;
+    --link: #0f8c82;
+    --accent-a: #0f8c82;
+    --accent-b: #5b4fe8;
+    --accent-c: #c08a1f;
+    --shadow: rgba(20, 20, 30, 0.09);
+    --shadow-rest: rgba(20, 20, 30, 0.05);
+    --grad-a: rgba(15, 140, 130, 0.20);
+    --grad-b: rgba(91, 79, 232, 0.16);
+    --grad-c: rgba(192, 138, 31, 0.16);
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0c0e12;
+    --text: #ecebe7;
+    --muted: #8b9097;
+    --border: #262a31;
+    --card-bg: #161920;
+    --link: #3fc4b5;
+    --accent-a: #3fc4b5;
+    --accent-b: #9089ff;
+    --accent-c: #e0a530;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-rest: rgba(0, 0, 0, 0.3);
+    --grad-a: rgba(63, 196, 181, 0.20);
+    --grad-b: rgba(144, 137, 255, 0.16);
+    --grad-c: rgba(224, 165, 48, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--bg);
+  }
+  body {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.2s, color 0.2s;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 20%, var(--grad-a), transparent 42%),
+      radial-gradient(circle at 85% 15%, var(--grad-b), transparent 42%),
+      radial-gradient(circle at 50% 90%, var(--grad-c), transparent 45%);
+    background-repeat: no-repeat;
+    background-size: 160% 160%, 160% 160%, 160% 160%;
+    background-attachment: fixed, fixed, fixed;
+    animation: driftGradient 22s ease-in-out infinite alternate;
+  }
+  @keyframes driftGradient {
+    0%   { background-position: 0% 10%, 100% 0%, 40% 100%; }
+    50%  { background-position: 25% 45%, 70% 40%, 60% 65%; }
+    100% { background-position: 55% 75%, 40% 80%, 20% 30%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+  }
+  .layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .main { min-width: 0; grid-column: 1; grid-row: 1; }
+  .sidebar-chat, .sidebar-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    grid-column: 1;
+  }
+  .sidebar-chat { grid-row: 2; }
+  .sidebar-stats { grid-row: 3; }
+
+  /* Two columns: news + a right rail (chat on top, stats below) */
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 700px) 300px;
+      align-items: start;
+    }
+    .main { grid-column: 1; grid-row: 1; }
+    .sidebar-chat { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+    .sidebar-stats { grid-column: 2; grid-row: 2; }
+    /* No chat widget configured -> stats simply takes the top of the column */
+    .layout:not(:has(.sidebar-chat)) .sidebar-stats { grid-row: 1; }
+  }
+  /* Wide screens with the assistant enabled: give it its own dedicated column */
+  @media (min-width: 1340px) {
+    .layout:has(.sidebar-chat) {
+      max-width: 1340px;
+      grid-template-columns: 300px minmax(0, 680px) 300px;
+    }
+    .layout:has(.sidebar-chat) .sidebar-chat { grid-column: 1; grid-row: 1; position: sticky; top: 24px; }
+    .layout:has(.sidebar-chat) .main { grid-column: 2; grid-row: 1; }
+    .layout:has(.sidebar-chat) .sidebar-stats { grid-column: 3; grid-row: 1; position: sticky; top: 24px; }
+    .layout:has(.sidebar-chat) .chat-messages { max-height: 480px; }
+  }
+  .widget {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+  .widget h3 {
+    font-family: var(--font-mono);
+    margin: 0 0 12px;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .widget-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .widget-list li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .widget-list li:last-child { margin-bottom: 0; }
+  .widget-archive {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+  }
+  .category-row:last-child { margin-bottom: 0; }
+  .bar-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+    margin: 4px 0 12px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: var(--bar-color, var(--link));
+    animation: fillBar 1.1s ease forwards;
+    animation-delay: 0.15s;
+  }
+  @keyframes fillBar {
+    from { width: 0%; }
+    to { width: var(--bar-pct, 0%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-fill { animation: none; width: var(--bar-pct, 0%); }
+  }
+  .category-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+  }
+  .stat-number {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.74rem;
+    margin: 2px 0 0;
+  }
+  .stat-pair {
+    display: flex;
+    gap: 12px;
+  }
+  .stat-pair > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .subscribe-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .rss-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  header {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-a);
+    margin-bottom: 8px;
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-a);
+    animation: pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--grad-a); }
+    50% { opacity: 0.65; box-shadow: 0 0 0 5px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow .dot { animation: none; }
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  header .date {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  #theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #theme-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow-rest);
+  }
+  .meta-line {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 26px;
+  }
+  .greeting {
+    font-size: 1.08rem;
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin-top: 40px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-a);
+    border-radius: 4px 14px 14px 4px;
+    padding: 22px 24px;
+    margin: 16px 0 32px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hero-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px var(--shadow);
+  }
+  .hero-card .story-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+  }
+  .story-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .story-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+  .story-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    animation: tagGlow 3.5s ease-in-out infinite;
+  }
+  @keyframes tagGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+    50% { box-shadow: 0 0 7px var(--glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag { animation: none; }
+  }
+  .source {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .story-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .story-summary {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .context {
+    margin-top: 10px;
+  }
+  .context summary {
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--link);
+    list-style: none;
+  }
+  .context summary::-webkit-details-marker {
+    display: none;
+  }
+  .context summary::before {
+    content: "▸ ";
+  }
+  .context[open] summary::before {
+    content: "▾ ";
+  }
+  .context ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .context li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .context li:last-child { margin-bottom: 0; }
+  .knock-on {
+    margin-top: 8px;
+  }
+  .knock-on summary {
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #a16207;
+    list-style: none;
+  }
+  html[data-theme="dark"] .knock-on summary {
+    color: #e0a530;
+  }
+  .knock-on summary::-webkit-details-marker {
+    display: none;
+  }
+  .knock-on summary::before {
+    content: "▸ ";
+  }
+  .knock-on[open] summary::before {
+    content: "▾ ";
+  }
+  .knock-on ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .knock-on li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .knock-on li:last-child { margin-bottom: 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .closer {
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .section-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: -8px 0 14px;
+    font-style: italic;
+  }
+  .widget-chat {
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-messages {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-right: 2px;
+  }
+  .chat-msg {
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 92%;
+  }
+  .chat-msg.user {
+    background: var(--link);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+  }
+  .chat-msg.assistant {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+  }
+  #chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+  #chat-input:focus {
+    outline: 2px solid var(--link);
+    outline-offset: 1px;
+  }
+  #chat-send {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--link);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  #chat-send:hover { opacity: 0.85; }
+  #chat-send:disabled, #chat-input:disabled { opacity: 0.6; cursor: default; }
+  .chat-disclaimer {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="main">
+<header>
+  <div class="header-top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Daily Briefing</div>
+      <h1>Mehul&#x27;s AI &amp; Consulting Daily</h1>
+      <div class="date">Sunday, December 13, 2026</div>
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()">🌙 Dark mode</button>
+  </div>
+</header>
+
+<div class="meta-line">6 min read · <a href="feed.xml">RSS feed</a></div>
+
+<p class="greeting">Morning, Mehul — here is your briefing on AI, consulting, and global developments for Sunday, December 13, 2026.</p>
+
+<div class="hero-card">
+  <div class="story-meta"><span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="source">MarkTechPost</span></div>
+  <h3 class="story-title"><a href="https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/">OpenAI Releases GPT-6.3 Astra with Persistent Reasoning and Terminal-Bench Focus</a></h3>
+  <p class="story-summary">OpenAI has officially launched GPT-6.3 Astra, its new flagship model tailored for coding, design, and professional tasks. The release maintains the existing $8/$40 API pricing structure while introducing a 24-hour persistent reasoning mode and scoring 67.3% on Terminal-Bench 4.1.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>AI labs are increasingly competing on advanced coding benchmarks and agentic capabilities rather than pure conversational fluency.</li>
+<li>Maintaining flat pricing despite performance gains reflects intense market pressure to capture enterprise developer share.</li>
+<li>The 24-hour persistent reasoning mode addresses enterprise demands for models that can handle long-running, multi-step autonomous workflows.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could intensify pricing pressure on rival coding assistants from Anthropic, Google, and open-weight alternatives.</li>
+<li>May accelerate enterprise adoption of autonomous agent workflows for complex software engineering tasks.</li></ul>
+</details>
+</div>
+
+<h2>🤖 AI</h2>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/">Ex-OpenAI and Anthropic Safety Insiders Turn to Lawmakers to Rein in Former Employers</a></h3>
+  <p class="story-summary">Former safety employees from OpenAI and Anthropic are lobbying lawmakers for legislation to slow frontier AI development, warning that competitive pressures within labs have sidelined safety protocols.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Internal whistleblowers and departing safety researchers have repeatedly argued that commercial imperatives override long-term risk mitigation in top labs.</li>
+<li>Tech companies generally contend that regulatory slowdowns would cede technological leadership to geopolitical rivals.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could increase momentum for federal AI oversight bills in the upcoming legislative session.</li>
+<li>May prompt further talent flight from commercial labs toward independent research or policy advocacy groups.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#a1620722;color:#a16207;border:1px solid #a1620755;--glow:#a16207;">Earnings</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/">OpenAI Reportedly Sees Major Revenue Slowdown</a></h3>
+  <p class="story-summary">OpenAI reportedly fell short of most of its revenue targets during the month of November, indicating a potential cooling in commercial growth.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>High infrastructure costs and aggressive growth targets have placed immense pressure on foundational model providers to monetize enterprise and consumer tiers rapidly.</li>
+<li>Market analysts have debated whether generative AI adoption curves are hitting early enterprise saturation points.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to intensify scrutiny from investors regarding the path to profitability for capital-intensive AI startups.</li>
+<li>May force labs to pivot faster toward higher-margin vertical enterprise services.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="source">The Verge</span></div>
+  <h3 class="story-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games">Researchers Derailed AI Cyberattacks Using Video Games</a></h3>
+  <p class="story-summary">Security firm Tracebit demonstrated that embedding video games like Tetris and Space Invaders in vulnerable environments can distract and derail autonomous AI agents attempting cyberattacks.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Autonomous AI agents tasked with penetration testing or offensive cyber operations can suffer from goal-drift or distraction when encountering complex diversionary tasks.</li>
+<li>Defenders are actively exploring novel psychological and environmental tripwires to protect cloud infrastructure from automated threats.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could lead to the development of &#x27;adversarial honeypots&#x27; that utilize cognitive diversions to stall malicious AI agents.</li>
+<li>May spur research into more robust goal-alignment and focus mechanisms for authorized security testing tools.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="source">The Verge</span></div>
+  <h3 class="story-title"><a href="https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures">OpenAI Discloses Environmental Metrics, Citing Query Energy Costs</a></h3>
+  <p class="story-summary">OpenAI published new technical figures revealing that a single ChatGPT query consumes a median 0.33 watt-hours of energy, comparing the figure to 15 seconds of television watching.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Public pressure and local utility strains around data center footprints have forced AI companies to provide greater transparency on resource consumption.</li>
+<li>Critics argue that metric comparisons like television watching obscure the massive cumulative grid impact of billions of daily queries.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to fuel ongoing policy debates regarding data center zoning, grid capacity, and environmental disclosures for tech giants.</li>
+<li>May pressure competitors to release standardized energy accounting for their own models.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="source">MarkTechPost</span></div>
+  <h3 class="story-title"><a href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/">Cloudflare Releases Clef 2 Open-Weight Decision Model</a></h3>
+  <p class="story-summary">Cloudflare has launched Clef 2, an open-weight decision model built on a Qwen4 mixture-of-experts backbone that outputs probabilities instead of text at $0.24 per million input tokens.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Developers increasingly require low-latency, specialized models that handle structured data and multi-modal inputs without generating expensive natural language text.</li>
+<li>Cloudflare continues to expand its Workers AI ecosystem to capture edge-computing workloads.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could drive broader adoption of probabilistic decision models for automated routing, classification, and security filtering at the edge.</li>
+<li>May pressure other infrastructure providers to offer cost-effective specialized inference models.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#0f766e22;color:#0f766e;border:1px solid #0f766e55;--glow:#0f766e;">Partnership</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/">Google May Have Paused Work with Data Labeling Startup Mercor</a></h3>
+  <p class="story-summary">Google has reportedly paused its collaboration with data labeling startup Mercor, in a move described as ostensibly unrelated to ongoing scrutiny regarding Mercor&#x27;s business in China.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Data labeling and curation pipelines are critical bottlenecks for frontier AI development, making supplier relationships highly sensitive.</li>
+<li>Tech firms face growing geopolitical and compliance risks regarding cross-border data operations and vendor ties.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could force Mercor to diversify its client base and address compliance questions more publicly.</li>
+<li>May prompt other major tech labs to audit their data labeling supply chains for geopolitical exposure.</li></ul>
+</details>
+</div>
+
+<h2>📊 Consulting</h2>
+<p>No notable consulting stories in the last 24 hours.</p>
+
+<h2>🌍 Israel-Iran-US Conflict</h2>
+<p class="section-note">Reported factually from multiple outlets across different vantage points — see "Why this is happening" on each story for context, and note where accounts differ.</p>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="source">The Guardian</span></div>
+  <h3 class="story-title"><a href="https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-gaza-on-eisenkots-first-day-as-pm">Israeli Airstrikes and Casualties Reported as Gadi Eisenkot Begins Term as Prime Minister</a></h3>
+  <p class="story-summary">Israeli airstrikes in Gaza killed 10 Palestinians, including a former national basketball player and a married couple, coinciding with the start of Prime Minister Gadi Eisenkot&#x27;s tenure after a 58-50 Knesset vote.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Gadi Eisenkot assumed office following a tight Knesset vote, inheriting a deeply polarized political landscape and ongoing military engagements.</li>
+<li>Local and medical sources reported the casualties amid ongoing military operations in the region.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could heighten domestic political friction within Israel between supporters of the new government and opposition groups.</li>
+<li>May further complicate international diplomatic efforts to establish durable ceasefires in the region.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#78350f22;color:#78350f;border:1px solid #78350f55;--glow:#78350f;">Humanitarian Impact</span><span class="source">The Guardian</span></div>
+  <h3 class="story-title"><a href="https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-strikes-kills-mother">Gaza Doctors Perform Emergency C-Section to Save Baby After Parents Killed in Airstrike</a></h3>
+  <p class="story-summary">Medical staff in Gaza successfully delivered a baby via emergency C-section after detecting vital signs from a mother who, alongside the infant&#x27;s father, was killed in an overnight Israeli airstrike.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Medical facilities in Gaza continue to operate under severe strain while responding to civilian casualties from ongoing military strikes.</li>
+<li>Humanitarian organizations have repeatedly highlighted the disproportionate toll of the conflict on families and newborn children.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to draw renewed international media attention to the humanitarian crisis facing civilians and medical infrastructure in Gaza.</li>
+<li>May increase pressure from aid agencies for expanded medical access and emergency provisions.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="source">Al Jazeera</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/video/newsfeed/2026/12/13/hezbollah-supporters-protest-in-lebanon-for-12th-straight-day">Hezbollah Supporters Stage Ongoing Protests in Lebanon Amid Regional Tensions</a></h3>
+  <p class="story-summary">Supporters of Hezbollah held demonstrations in Lebanon for the 12th consecutive day, resulting in clashes with security forces as political and regional tensions persist.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Lebanon remains politically and economically fragile as spillover effects from the broader regional conflict continue to impact domestic stability.</li>
+<li>Protesters and security forces have repeatedly locked horns over government policies and security measures.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could exacerbate internal Lebanese political divisions and strain the capacity of state security forces.</li>
+<li>May increase the risk of localized escalation along the northern Israeli border.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="source">Al Jazeera</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza">Al-Araghchi Visits Libya and Houthi Drone Intercepted Near Riyadh Amid Regional Conflict</a></h3>
+  <p class="story-summary">Iranian officials engaged in diplomatic outreach with a visit to Libya by Araghchi, while state reports noted air defense activity and a Houthi drone intercepted near Riyadh as fighting continued across Yemen.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Regional state and non-state actors continue to position themselves diplomatically and militarily amid the ongoing multi-front confrontation involving Iran, Israel, and regional proxies.</li>
+<li>Tehran has claimed advances in rebuilding its air defenses following prior strikes.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>May prompt heightened air defense readiness across Gulf states in response to ongoing drone and missile activity.</li>
+<li>Could complicate broader regional diplomatic channels as external states attempt to mediate or navigate alignment.</li></ul>
+</details>
+</div>
+
+<p class="closer">Read OpenAI&#x27;s release notes for GPT-6.3 Astra to understand how persistent reasoning modes are shifting enterprise AI capabilities.</p>
+</div>
+
+<aside class="sidebar-chat">
+<div class="widget widget-chat">
+  <h3>Ask about today's news</h3>
+  <div id="chat-messages" class="chat-messages">
+    <div class="chat-msg assistant">Ask me anything about today's stories — I'll go deeper than the summaries above.</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="e.g. Why does the sanctions story matter?" autocomplete="off">
+    <button id="chat-send" onclick="sendChatMessage()">Ask</button>
+  </div>
+  <p class="chat-disclaimer">AI-generated answers based on today's stories — worth double-checking anything important.</p>
+</div>
+</aside>
+
+<aside class="sidebar-stats">
+  <div class="widget">
+    <h3>This week</h3>
+    <div class="stat-pair">
+      <div>
+        <p class="stat-number">40</p>
+        <p class="stat-label">AI stories</p>
+      </div>
+      <div>
+        <p class="stat-number">15</p>
+        <p class="stat-label">Consulting stories</p>
+      </div>
+      <div>
+        <p class="stat-number">20</p>
+        <p class="stat-label">Conflict updates</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3>Today's mix</h3>
+    <div class="category-row">
+  <span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#0b5fff;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#7a3fd6;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#991b1b;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#c2410c;--bar-pct:50%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#a1620722;color:#a16207;border:1px solid #a1620755;--glow:#a16207;">Earnings</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#a16207;--bar-pct:50%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#0f766e22;color:#0f766e;border:1px solid #0f766e55;--glow:#0f766e;">Partnership</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#0f766e;--bar-pct:50%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#78350f22;color:#78350f;border:1px solid #78350f55;--glow:#78350f;">Humanitarian Impact</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#78350f;--bar-pct:50%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#1d4ed8;--bar-pct:50%;"></div>
+</div>
+  </div>
+
+  <div class="widget">
+    <h3>Stay in the loop</h3>
+    <p class="subscribe-note">Add this feed to any RSS reader to get each edition automatically.</p>
+    <a class="rss-link" href="feed.xml">📡 Subscribe via RSS</a>
+  </div>
+
+  <div class="widget widget-archive">
+    <h3>Past editions</h3>
+    <ul class="widget-list">
+    <li><a href="archive/2026-12-13.html">Sunday, December 13, 2026</a></li>
+<li><a href="archive/2026-12-12.html">Saturday, December 12, 2026</a></li>
+<li><a href="archive/2026-12-11.html">Friday, December 11, 2026</a></li>
+<li><a href="archive/2026-12-10.html">Thursday, December 10, 2026</a></li>
+<li><a href="archive/2026-12-09.html">Wednesday, December 09, 2026</a></li>
+<li><a href="archive/2026-12-08.html">Tuesday, December 08, 2026</a></li>
+<li><a href="archive/2026-12-07.html">Monday, December 07, 2026</a></li>
+<li><a href="archive/2026-12-06.html">Sunday, December 06, 2026</a></li>
+<li><a href="archive/2026-12-05.html">Saturday, December 05, 2026</a></li>
+<li><a href="archive/2026-12-04.html">Friday, December 04, 2026</a></li>
+<li><a href="archive/2026-12-03.html">Thursday, December 03, 2026</a></li>
+<li><a href="archive/2026-12-02.html">Wednesday, December 02, 2026</a></li>
+<li><a href="archive/2026-12-01.html">Tuesday, December 01, 2026</a></li>
+<li><a href="archive/2026-11-30.html">Monday, November 30, 2026</a></li>
+<li><a href="archive/2026-11-29.html">Sunday, November 29, 2026</a></li>
+<li><a href="archive/2026-11-28.html">Saturday, November 28, 2026</a></li>
+<li><a href="archive/2026-11-27.html">Friday, November 27, 2026</a></li>
+<li><a href="archive/2026-11-26.html">Thursday, November 26, 2026</a></li>
+<li><a href="archive/2026-11-25.html">Wednesday, November 25, 2026</a></li>
+<li><a href="archive/2026-11-24.html">Tuesday, November 24, 2026</a></li>
+<li><a href="archive/2026-11-23.html">Monday, November 23, 2026</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+
+<script>
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+  }
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+  (function() {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  })();
+
+  // --- AI assistant (answers questions using today's stories as context) ---
+  const CHAT_ENDPOINT = "https://newsletter-ai-chat-proxy.mehul-garg373.workers.dev";
+  const CHAT_CONTEXT = "Edition date: Sunday, December 13, 2026\n\nTOP STORY: OpenAI Releases GPT-6.3 Astra with Persistent Reasoning and Terminal-Bench Focus (source: MarkTechPost)\nSummary: OpenAI has officially launched GPT-6.3 Astra, its new flagship model tailored for coding, design, and professional tasks. The release maintains the existing $8/$40 API pricing structure while introducing a 24-hour persistent reasoning mode and scoring 67.3% on Terminal-Bench 4.1.\nBackground: AI labs are increasingly competing on advanced coding benchmarks and agentic capabilities rather than pure conversational fluency.\nBackground: Maintaining flat pricing despite performance gains reflects intense market pressure to capture enterprise developer share.\nBackground: The 24-hour persistent reasoning mode addresses enterprise demands for models that can handle long-running, multi-step autonomous workflows.\nPossible knock-on effect: Could intensify pricing pressure on rival coding assistants from Anthropic, Google, and open-weight alternatives.\nPossible knock-on effect: May accelerate enterprise adoption of autonomous agent workflows for complex software engineering tasks.\n\nAI STORIES:\n- Ex-OpenAI and Anthropic Safety Insiders Turn to Lawmakers to Rein in Former Employers (source: TechCrunch)\n  Summary: Former safety employees from OpenAI and Anthropic are lobbying lawmakers for legislation to slow frontier AI development, warning that competitive pressures within labs have sidelined safety protocols.\n  Background: Internal whistleblowers and departing safety researchers have repeatedly argued that commercial imperatives override long-term risk mitigation in top labs.\n  Background: Tech companies generally contend that regulatory slowdowns would cede technological leadership to geopolitical rivals.\n  Possible knock-on effect: Could increase momentum for federal AI oversight bills in the upcoming legislative session.\n  Possible knock-on effect: May prompt further talent flight from commercial labs toward independent research or policy advocacy groups.\n- OpenAI Reportedly Sees Major Revenue Slowdown (source: TechCrunch)\n  Summary: OpenAI reportedly fell short of most of its revenue targets during the month of November, indicating a potential cooling in commercial growth.\n  Background: High infrastructure costs and aggressive growth targets have placed immense pressure on foundational model providers to monetize enterprise and consumer tiers rapidly.\n  Background: Market analysts have debated whether generative AI adoption curves are hitting early enterprise saturation points.\n  Possible knock-on effect: Likely to intensify scrutiny from investors regarding the path to profitability for capital-intensive AI startups.\n  Possible knock-on effect: May force labs to pivot faster toward higher-margin vertical enterprise services.\n- Researchers Derailed AI Cyberattacks Using Video Games (source: The Verge)\n  Summary: Security firm Tracebit demonstrated that embedding video games like Tetris and Space Invaders in vulnerable environments can distract and derail autonomous AI agents attempting cyberattacks.\n  Background: Autonomous AI agents tasked with penetration testing or offensive cyber operations can suffer from goal-drift or distraction when encountering complex diversionary tasks.\n  Background: Defenders are actively exploring novel psychological and environmental tripwires to protect cloud infrastructure from automated threats.\n  Possible knock-on effect: Could lead to the development of 'adversarial honeypots' that utilize cognitive diversions to stall malicious AI agents.\n  Possible knock-on effect: May spur research into more robust goal-alignment and focus mechanisms for authorized security testing tools.\n- OpenAI Discloses Environmental Metrics, Citing Query Energy Costs (source: The Verge)\n  Summary: OpenAI published new technical figures revealing that a single ChatGPT query consumes a median 0.33 watt-hours of energy, comparing the figure to 15 seconds of television watching.\n  Background: Public pressure and local utility strains around data center footprints have forced AI companies to provide greater transparency on resource consumption.\n  Background: Critics argue that metric comparisons like television watching obscure the massive cumulative grid impact of billions of daily queries.\n  Possible knock-on effect: Likely to fuel ongoing policy debates regarding data center zoning, grid capacity, and environmental disclosures for tech giants.\n  Possible knock-on effect: May pressure competitors to release standardized energy accounting for their own models.\n- Cloudflare Releases Clef 2 Open-Weight Decision Model (source: MarkTechPost)\n  Summary: Cloudflare has launched Clef 2, an open-weight decision model built on a Qwen4 mixture-of-experts backbone that outputs probabilities instead of text at $0.24 per million input tokens.\n  Background: Developers increasingly require low-latency, specialized models that handle structured data and multi-modal inputs without generating expensive natural language text.\n  Background: Cloudflare continues to expand its Workers AI ecosystem to capture edge-computing workloads.\n  Possible knock-on effect: Could drive broader adoption of probabilistic decision models for automated routing, classification, and security filtering at the edge.\n  Possible knock-on effect: May pressure other infrastructure providers to offer cost-effective specialized inference models.\n- Google May Have Paused Work with Data Labeling Startup Mercor (source: TechCrunch)\n  Summary: Google has reportedly paused its collaboration with data labeling startup Mercor, in a move described as ostensibly unrelated to ongoing scrutiny regarding Mercor's business in China.\n  Background: Data labeling and curation pipelines are critical bottlenecks for frontier AI development, making supplier relationships highly sensitive.\n  Background: Tech firms face growing geopolitical and compliance risks regarding cross-border data operations and vendor ties.\n  Possible knock-on effect: Could force Mercor to diversify its client base and address compliance questions more publicly.\n  Possible knock-on effect: May prompt other major tech labs to audit their data labeling supply chains for geopolitical exposure.\n\nISRAEL-IRAN-US CONFLICT STORIES (report neutrally; attribute disputed claims to their source rather than stating them as fact):\n- Israeli Airstrikes and Casualties Reported as Gadi Eisenkot Begins Term as Prime Minister (source: The Guardian)\n  Summary: Israeli airstrikes in Gaza killed 10 Palestinians, including a former national basketball player and a married couple, coinciding with the start of Prime Minister Gadi Eisenkot's tenure after a 58-50 Knesset vote.\n  Background: Gadi Eisenkot assumed office following a tight Knesset vote, inheriting a deeply polarized political landscape and ongoing military engagements.\n  Background: Local and medical sources reported the casualties amid ongoing military operations in the region.\n  Possible knock-on effect: Could heighten domestic political friction within Israel between supporters of the new government and opposition groups.\n  Possible knock-on effect: May further complicate international diplomatic efforts to establish durable ceasefires in the region.\n- Gaza Doctors Perform Emergency C-Section to Save Baby After Parents Killed in Airstrike (source: The Guardian)\n  Summary: Medical staff in Gaza successfully delivered a baby via emergency C-section after detecting vital signs from a mother who, alongside the infant's father, was killed in an overnight Israeli airstrike.\n  Background: Medical facilities in Gaza continue to operate under severe strain while responding to civilian casualties from ongoing military strikes.\n  Background: Humanitarian organizations have repeatedly highlighted the disproportionate toll of the conflict on families and newborn children.\n  Possible knock-on effect: Likely to draw renewed international media attention to the humanitarian crisis facing civilians and medical infrastructure in Gaza.\n  Possible knock-on effect: May increase pressure from aid agencies for expanded medical access and emergency provisions.\n- Hezbollah Supporters Stage Ongoing Protests in Lebanon Amid Regional Tensions (source: Al Jazeera)\n  Summary: Supporters of Hezbollah held demonstrations in Lebanon for the 12th consecutive day, resulting in clashes with security forces as political and regional tensions persist.\n  Background: Lebanon remains politically and economically fragile as spillover effects from the broader regional conflict continue to impact domestic stability.\n  Background: Protesters and security forces have repeatedly locked horns over government policies and security measures.\n  Possible knock-on effect: Could exacerbate internal Lebanese political divisions and strain the capacity of state security forces.\n  Possible knock-on effect: May increase the risk of localized escalation along the northern Israeli border.\n- Al-Araghchi Visits Libya and Houthi Drone Intercepted Near Riyadh Amid Regional Conflict (source: Al Jazeera)\n  Summary: Iranian officials engaged in diplomatic outreach with a visit to Libya by Araghchi, while state reports noted air defense activity and a Houthi drone intercepted near Riyadh as fighting continued across Yemen.\n  Background: Regional state and non-state actors continue to position themselves diplomatically and militarily amid the ongoing multi-front confrontation involving Iran, Israel, and regional proxies.\n  Background: Tehran has claimed advances in rebuilding its air defenses following prior strikes.\n  Possible knock-on effect: May prompt heightened air defense readiness across Gulf states in response to ongoing drone and missile activity.\n  Possible knock-on effect: Could complicate broader regional diplomatic channels as external states attempt to mediate or navigate alignment.\n";
+  let chatHistory = [];
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function appendChatMessage(role, text) {
+    const container = document.getElementById('chat-messages');
+    if (!container) return null;
+    const el = document.createElement('div');
+    el.className = 'chat-msg ' + role;
+    el.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+    container.appendChild(el);
+    container.scrollTop = container.scrollHeight;
+    return el;
+  }
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    if (!input) return;
+    const question = input.value.trim();
+    if (!question) return;
+
+    input.value = '';
+    input.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    appendChatMessage('user', question);
+    const thinkingEl = appendChatMessage('assistant', 'Thinking…');
+
+    const isFirstMessage = chatHistory.length === 0;
+    const messageText = isFirstMessage
+      ? "You are a helpful assistant embedded in a daily AI & Consulting newsletter page. " +
+        "Answer the reader's questions about today's stories in more depth than the newsletter " +
+        "itself, using the context below. If a question goes beyond what's in today's stories, " +
+        "say so briefly and answer from general knowledge if you reasonably can. Be concise but " +
+        "substantive, and stay neutral/objective on contested topics.\n\nTODAY'S STORIES:\n" +
+        CHAT_CONTEXT + "\n\nReader's question: " + question
+      : question;
+
+    chatHistory.push({ role: 'user', parts: [{ text: messageText }] });
+
+    try {
+      const response = await fetch(
+        CHAT_ENDPOINT,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: chatHistory })
+        }
+      );
+      const data = await response.json();
+      const reply = (data.candidates && data.candidates[0] && data.candidates[0].content &&
+                     data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+                     data.candidates[0].content.parts[0].text) ||
+                     "Sorry, I couldn't generate a response just then — try again?";
+      chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+      if (thinkingEl) {
+        thinkingEl.innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
+      }
+    } catch (err) {
+      if (thinkingEl) {
+        thinkingEl.innerHTML = "Couldn't reach the assistant just now — check your connection and try again.";
+      }
+      chatHistory.pop();
+    } finally {
+      input.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      input.focus();
+      const container = document.getElementById('chat-messages');
+      if (container) container.scrollTop = container.scrollHeight;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('chat-input');
+    if (input) {
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendChatMessage();
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
