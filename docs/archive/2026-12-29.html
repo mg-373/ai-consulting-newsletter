@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehul&#x27;s AI &amp; Consulting Daily — Tuesday, December 29, 2026</title>
+<link rel="alternate" type="application/rss+xml" title="Mehul&#x27;s AI &amp; Consulting Daily RSS Feed" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f1;
+    --text: #14161a;
+    --muted: #6b7075;
+    --border: #e3e2dc;
+    --card-bg: #ffffff;
+    --link: #0f8c82;
+    --accent-a: #0f8c82;
+    --accent-b: #5b4fe8;
+    --accent-c: #c08a1f;
+    --shadow: rgba(20, 20, 30, 0.09);
+    --shadow-rest: rgba(20, 20, 30, 0.05);
+    --grad-a: rgba(15, 140, 130, 0.20);
+    --grad-b: rgba(91, 79, 232, 0.16);
+    --grad-c: rgba(192, 138, 31, 0.16);
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0c0e12;
+    --text: #ecebe7;
+    --muted: #8b9097;
+    --border: #262a31;
+    --card-bg: #161920;
+    --link: #3fc4b5;
+    --accent-a: #3fc4b5;
+    --accent-b: #9089ff;
+    --accent-c: #e0a530;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-rest: rgba(0, 0, 0, 0.3);
+    --grad-a: rgba(63, 196, 181, 0.20);
+    --grad-b: rgba(144, 137, 255, 0.16);
+    --grad-c: rgba(224, 165, 48, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--bg);
+  }
+  body {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.2s, color 0.2s;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 20%, var(--grad-a), transparent 42%),
+      radial-gradient(circle at 85% 15%, var(--grad-b), transparent 42%),
+      radial-gradient(circle at 50% 90%, var(--grad-c), transparent 45%);
+    background-repeat: no-repeat;
+    background-size: 160% 160%, 160% 160%, 160% 160%;
+    background-attachment: fixed, fixed, fixed;
+    animation: driftGradient 22s ease-in-out infinite alternate;
+  }
+  @keyframes driftGradient {
+    0%   { background-position: 0% 10%, 100% 0%, 40% 100%; }
+    50%  { background-position: 25% 45%, 70% 40%, 60% 65%; }
+    100% { background-position: 55% 75%, 40% 80%, 20% 30%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+  }
+  .layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .main { min-width: 0; grid-column: 1; grid-row: 1; }
+  .sidebar-chat, .sidebar-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    grid-column: 1;
+  }
+  .sidebar-chat { grid-row: 2; }
+  .sidebar-stats { grid-row: 3; }
+
+  /* Two columns: news + a right rail (chat on top, stats below) */
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 700px) 300px;
+      align-items: start;
+    }
+    .main { grid-column: 1; grid-row: 1; }
+    .sidebar-chat { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+    .sidebar-stats { grid-column: 2; grid-row: 2; }
+    /* No chat widget configured -> stats simply takes the top of the column */
+    .layout:not(:has(.sidebar-chat)) .sidebar-stats { grid-row: 1; }
+  }
+  /* Wide screens with the assistant enabled: give it its own dedicated column */
+  @media (min-width: 1340px) {
+    .layout:has(.sidebar-chat) {
+      max-width: 1340px;
+      grid-template-columns: 300px minmax(0, 680px) 300px;
+    }
+    .layout:has(.sidebar-chat) .sidebar-chat { grid-column: 1; grid-row: 1; position: sticky; top: 24px; }
+    .layout:has(.sidebar-chat) .main { grid-column: 2; grid-row: 1; }
+    .layout:has(.sidebar-chat) .sidebar-stats { grid-column: 3; grid-row: 1; position: sticky; top: 24px; }
+    .layout:has(.sidebar-chat) .chat-messages { max-height: 480px; }
+  }
+  .widget {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+  .widget h3 {
+    font-family: var(--font-mono);
+    margin: 0 0 12px;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .widget-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .widget-list li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .widget-list li:last-child { margin-bottom: 0; }
+  .widget-archive {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+  }
+  .category-row:last-child { margin-bottom: 0; }
+  .bar-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+    margin: 4px 0 12px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: var(--bar-color, var(--link));
+    animation: fillBar 1.1s ease forwards;
+    animation-delay: 0.15s;
+  }
+  @keyframes fillBar {
+    from { width: 0%; }
+    to { width: var(--bar-pct, 0%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-fill { animation: none; width: var(--bar-pct, 0%); }
+  }
+  .category-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+  }
+  .stat-number {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.74rem;
+    margin: 2px 0 0;
+  }
+  .stat-pair {
+    display: flex;
+    gap: 12px;
+  }
+  .stat-pair > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .subscribe-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .rss-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  header {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-a);
+    margin-bottom: 8px;
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-a);
+    animation: pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--grad-a); }
+    50% { opacity: 0.65; box-shadow: 0 0 0 5px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow .dot { animation: none; }
+  }
+  header h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  header .date {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  #theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #theme-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow-rest);
+  }
+  .meta-line {
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 26px;
+  }
+  .greeting {
+    font-size: 1.08rem;
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin-top: 40px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-a);
+    border-radius: 4px 14px 14px 4px;
+    padding: 22px 24px;
+    margin: 16px 0 32px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hero-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px var(--shadow);
+  }
+  .hero-card .story-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+  }
+  .story-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .story-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+  .story-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    animation: tagGlow 3.5s ease-in-out infinite;
+  }
+  @keyframes tagGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+    50% { box-shadow: 0 0 7px var(--glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag { animation: none; }
+  }
+  .source {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .story-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .story-summary {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .context {
+    margin-top: 10px;
+  }
+  .context summary {
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--link);
+    list-style: none;
+  }
+  .context summary::-webkit-details-marker {
+    display: none;
+  }
+  .context summary::before {
+    content: "▸ ";
+  }
+  .context[open] summary::before {
+    content: "▾ ";
+  }
+  .context ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .context li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .context li:last-child { margin-bottom: 0; }
+  .knock-on {
+    margin-top: 8px;
+  }
+  .knock-on summary {
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #a16207;
+    list-style: none;
+  }
+  html[data-theme="dark"] .knock-on summary {
+    color: #e0a530;
+  }
+  .knock-on summary::-webkit-details-marker {
+    display: none;
+  }
+  .knock-on summary::before {
+    content: "▸ ";
+  }
+  .knock-on[open] summary::before {
+    content: "▾ ";
+  }
+  .knock-on ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .knock-on li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .knock-on li:last-child { margin-bottom: 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .closer {
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .section-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: -8px 0 14px;
+    font-style: italic;
+  }
+  .widget-chat {
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-messages {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-right: 2px;
+  }
+  .chat-msg {
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 92%;
+  }
+  .chat-msg.user {
+    background: var(--link);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+  }
+  .chat-msg.assistant {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+  }
+  #chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+  #chat-input:focus {
+    outline: 2px solid var(--link);
+    outline-offset: 1px;
+  }
+  #chat-send {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--link);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  #chat-send:hover { opacity: 0.85; }
+  #chat-send:disabled, #chat-input:disabled { opacity: 0.6; cursor: default; }
+  .chat-disclaimer {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="main">
+<header>
+  <div class="header-top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Daily Briefing</div>
+      <h1>Mehul&#x27;s AI &amp; Consulting Daily</h1>
+      <div class="date">Tuesday, December 29, 2026</div>
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()">🌙 Dark mode</button>
+  </div>
+</header>
+
+<div class="meta-line">4 min read · <a href="feed.xml">RSS feed</a></div>
+
+<p class="greeting">Morning, Mehul — let&#x27;s dive into today&#x27;s essential AI and tech developments.</p>
+
+<div class="hero-card">
+  <div class="story-meta"><span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="source">The Verge</span></div>
+  <h3 class="story-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act">Trump Refuses to Sign Tougher AI Export Control Bill, Will Let It Become Law</a></h3>
+  <p class="story-summary">President Donald Trump announced he will not sign a new export control bill limiting China&#x27;s access to advanced AI chips, criticizing the legislation as &#x27;misguided&#x27; while allowing it to become law without his signature. The move highlights ongoing friction between legislative efforts to restrict foreign tech access and executive pushback over potential diplomatic and economic fallout.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Lawmakers pushed for tighter chip controls to curb Beijing&#x27;s military and commercial AI capabilities.</li>
+<li>The administration expressed concern that overly broad restrictions could harm bilateral economic ties.</li>
+<li>Allowing the bill to become law without a signature lets the president distance himself from the policy while keeping it active.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could prompt increased compliance burdens for US semiconductor and hardware manufacturers.</li>
+<li>May heighten diplomatic tensions between Washington and Beijing regarding tech supply chains.</li></ul>
+</details>
+</div>
+
+<h2>🤖 AI</h2>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="source">Ars Technica</span></div>
+  <h3 class="story-title"><a href="https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/">2026 Was the Year That AI Changed Security Forever</a></h3>
+  <p class="story-summary">A retrospective look at how artificial intelligence reshaped cybersecurity regimens throughout 2026, introducing both advanced defensive tools and novel attack vectors.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Rapid adoption of generative models expanded the attack surface for enterprise networks.</li>
+<li>Security teams increasingly turned to automation to detect and mitigate threats in real time.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to accelerate enterprise spending on AI-native security software.</li>
+<li>May drive stricter regulatory requirements for autonomous vulnerability patching.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#52525222;color:#525252;border:1px solid #52525255;--glow:#525252;">Other</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/">When OpenAI Ships Your Roadmap: 5 Lessons for AI Founders in 2027</a></h3>
+  <p class="story-summary">Venture capitalists and tech executives share strategic guidance for startups navigating market expansion by leading frontier labs like OpenAI and Anthropic.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Major foundation model providers frequently expand their product suites into application layers.</li>
+<li>Early-stage startups face constant pressure to differentiate beyond wrapper software.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could push founders to focus on hyper-niche enterprise workflows less vulnerable to platform encroachment.</li>
+<li>May alter venture capital investment theses for early-stage software companies.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="source">TechCrunch</span></div>
+  <h3 class="story-title"><a href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/">Can a Word-Guessing Game Keep AI Under Control?</a></h3>
+  <p class="story-summary">Perplexity offers a new evaluation method to accurately measure frontier AI model capabilities, though researchers point out notable blind spots.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Evaluating rapidly advancing frontier models remains a significant challenge for safety researchers.</li>
+<li>Industry stakeholders disagree on the reliability of automated benchmarking techniques.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Might lead to wider adoption of standardized capability benchmarks across labs.</li>
+<li>Could encourage developers to refine safety testing methodologies ahead of new product releases.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#52525222;color:#525252;border:1px solid #52525255;--glow:#525252;">Other</span><span class="source">The Verge</span></div>
+  <h3 class="story-title"><a href="https://www.theverge.com/tech/1062023/pangram-ai-writing-2026">The Year AI Broke Our Faith in the Written World</a></h3>
+  <p class="story-summary">An examination of how widespread synthetic text has impacted publishing, literary prizes, and public trust in written media throughout 2026.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Generative models made high-volume text creation cheap and ubiquitous across digital platforms.</li>
+<li>Publishers and literary institutions struggled to verify authorship and authenticity of submitted works.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could spur demand for provenance tools and human-authored verification badges.</li>
+<li>May alter how literary and journalistic awards vet submissions for AI assistance.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="source">MarkTechPost</span></div>
+  <h3 class="story-title"><a href="https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/">What Is a Token Factory? How It Works, Costs and Limits</a></h3>
+  <p class="story-summary">A breakdown of the physical and software infrastructure required to turn electrical power and prompts into high-volume AI tokens.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Soaring demand for model inference has driven the commercialization of specialized GPU hosting and data centers.</li>
+<li>Operators face rising energy costs and hardware supply constraints.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could increase competitive pressure on API pricing for developers.</li>
+<li>May prompt data center operators to seek dedicated green energy sources.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="source">MarkTechPost</span></div>
+  <h3 class="story-title"><a href="https://www.marktechpost.com/2026/12/28/what-is-mcp/">What Is MCP? How It Works, What It Costs and Where It Fails</a></h3>
+  <p class="story-summary">An analysis of the Model Context Protocol, an open standard designed to connect AI applications to external tools and enterprise data sources.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>Fragmented tool integrations have long complicated enterprise deployment of AI agents.</li>
+<li>Standardization efforts aim to simplify how models interface with databases and software.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to accelerate developer adoption of interoperable AI tooling.</li>
+<li>May expose new security vulnerabilities at the intersection of model APIs and local data.</li></ul>
+</details>
+</div>
+
+<h2>📊 Consulting</h2>
+<p>No notable consulting stories in the last 24 hours.</p>
+
+<h2>🌍 Israel-Iran-US Conflict</h2>
+<p class="section-note">Reported factually from multiple outlets across different vantage points — see "Why this is happening" on each story for context, and note where accounts differ.</p>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="source">The Guardian</span></div>
+  <h3 class="story-title"><a href="https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks">Iran Dismisses Leaked US Talks Proposal as Spin Before Another Attack</a></h3>
+  <p class="story-summary">Tehran dismissed a leaked three-week-old diplomatic letter from US officials as political maneuvering, pointing to recent US military strikes on Cuba as evidence of Washington&#x27;s disregard for international law.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>The leak involved correspondence from US Vice President JD Vance and the Treasury Secretary regarding potential diplomatic engagement.</li>
+<li>Tensions between Washington and Tehran remain high amid broader regional conflicts.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Could reduce the likelihood of near-term bilateral talks between the US and Iran.</li>
+<li>May lead to heightened security postures across Middle Eastern shipping lanes.</li></ul>
+</details>
+</div>
+<div class="story-card">
+  <div class="story-meta"><span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="source">Al Jazeera</span></div>
+  <h3 class="story-title"><a href="https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail">US Strikes Cuba Live: Havana Slams Imperial Aggression, Vows No Concessions</a></h3>
+  <p class="story-summary">Cuba severed diplomatic ties with the United States following US airstrikes on a Havana naval shipyard, with President Miguel Diaz-Canel stating the government would make no concessions under pressure.</p>
+  <details class="context">
+  <summary>Why this is happening</summary>
+  <ul><li>The Trump administration defended the pre-emptive airstrikes as a homeland security necessity under the Monroe Doctrine.</li>
+<li>Cuban officials and international legal experts condemned the operation as a violation of sovereignty.</li></ul>
+</details>
+  <details class="knock-on">
+  <summary>Possible knock-on effects</summary>
+  <ul><li>Likely to provoke ongoing international protests and diplomatic condemnation.</li>
+<li>Could severely disrupt regional stability and bilateral communications between Washington and Havana.</li></ul>
+</details>
+</div>
+
+<p class="closer">Read The Verge&#x27;s breakdown on the AI export control bill to understand how regulatory shifts will impact the tech landscape in 2027.</p>
+</div>
+
+<aside class="sidebar-chat">
+<div class="widget widget-chat">
+  <h3>Ask about today's news</h3>
+  <div id="chat-messages" class="chat-messages">
+    <div class="chat-msg assistant">Ask me anything about today's stories — I'll go deeper than the summaries above.</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="e.g. Why does the sanctions story matter?" autocomplete="off">
+    <button id="chat-send" onclick="sendChatMessage()">Ask</button>
+  </div>
+  <p class="chat-disclaimer">AI-generated answers based on today's stories — worth double-checking anything important.</p>
+</div>
+</aside>
+
+<aside class="sidebar-stats">
+  <div class="widget">
+    <h3>This week</h3>
+    <div class="stat-pair">
+      <div>
+        <p class="stat-number">35</p>
+        <p class="stat-label">AI stories</p>
+      </div>
+      <div>
+        <p class="stat-number">2</p>
+        <p class="stat-label">Consulting stories</p>
+      </div>
+      <div>
+        <p class="stat-number">23</p>
+        <p class="stat-label">Conflict updates</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3>Today's mix</h3>
+    <div class="category-row">
+  <span class="tag" style="background:#7a3fd622;color:#7a3fd6;border:1px solid #7a3fd655;--glow:#7a3fd6;">Research</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#7a3fd6;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#52525222;color:#525252;border:1px solid #52525255;--glow:#525252;">Other</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#525252;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#0b5fff22;color:#0b5fff;border:1px solid #0b5fff55;--glow:#0b5fff;">Product Launch</span><span class="category-count">2</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#0b5fff;--bar-pct:100%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#c2410c22;color:#c2410c;border:1px solid #c2410c55;--glow:#c2410c;">Policy &amp; Regulation</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#c2410c;--bar-pct:50%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#1d4ed822;color:#1d4ed8;border:1px solid #1d4ed855;--glow:#1d4ed8;">Diplomacy &amp; Talks</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#1d4ed8;--bar-pct:50%;"></div>
+</div>
+<div class="category-row">
+  <span class="tag" style="background:#991b1b22;color:#991b1b;border:1px solid #991b1b55;--glow:#991b1b;">Military Action</span><span class="category-count">1</span>
+</div>
+<div class="bar-track">
+  <div class="bar-fill" style="--bar-color:#991b1b;--bar-pct:50%;"></div>
+</div>
+  </div>
+
+  <div class="widget">
+    <h3>Stay in the loop</h3>
+    <p class="subscribe-note">Add this feed to any RSS reader to get each edition automatically.</p>
+    <a class="rss-link" href="feed.xml">📡 Subscribe via RSS</a>
+  </div>
+
+  <div class="widget widget-archive">
+    <h3>Past editions</h3>
+    <ul class="widget-list">
+    <li><a href="archive/2026-12-29.html">Tuesday, December 29, 2026</a></li>
+<li><a href="archive/2026-12-28.html">Monday, December 28, 2026</a></li>
+<li><a href="archive/2026-12-27.html">Sunday, December 27, 2026</a></li>
+<li><a href="archive/2026-12-26.html">Saturday, December 26, 2026</a></li>
+<li><a href="archive/2026-12-25.html">Friday, December 25, 2026</a></li>
+<li><a href="archive/2026-12-24.html">Thursday, December 24, 2026</a></li>
+<li><a href="archive/2026-12-23.html">Wednesday, December 23, 2026</a></li>
+<li><a href="archive/2026-12-22.html">Tuesday, December 22, 2026</a></li>
+<li><a href="archive/2026-12-21.html">Monday, December 21, 2026</a></li>
+<li><a href="archive/2026-12-19.html">Saturday, December 19, 2026</a></li>
+<li><a href="archive/2026-12-18.html">Friday, December 18, 2026</a></li>
+<li><a href="archive/2026-12-17.html">Thursday, December 17, 2026</a></li>
+<li><a href="archive/2026-12-16.html">Wednesday, December 16, 2026</a></li>
+<li><a href="archive/2026-12-14.html">Monday, December 14, 2026</a></li>
+<li><a href="archive/2026-12-13.html">Sunday, December 13, 2026</a></li>
+<li><a href="archive/2026-12-12.html">Saturday, December 12, 2026</a></li>
+<li><a href="archive/2026-12-11.html">Friday, December 11, 2026</a></li>
+<li><a href="archive/2026-12-10.html">Thursday, December 10, 2026</a></li>
+<li><a href="archive/2026-12-09.html">Wednesday, December 09, 2026</a></li>
+<li><a href="archive/2026-12-08.html">Tuesday, December 08, 2026</a></li>
+<li><a href="archive/2026-12-07.html">Monday, December 07, 2026</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+
+<script>
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-toggle').textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+  }
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+  (function() {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  })();
+
+  // --- AI assistant (answers questions using today's stories as context) ---
+  const CHAT_ENDPOINT = "https://newsletter-ai-chat-proxy.mehul-garg373.workers.dev";
+  const CHAT_CONTEXT = "Edition date: Tuesday, December 29, 2026\n\nTOP STORY: Trump Refuses to Sign Tougher AI Export Control Bill, Will Let It Become Law (source: The Verge)\nSummary: President Donald Trump announced he will not sign a new export control bill limiting China's access to advanced AI chips, criticizing the legislation as 'misguided' while allowing it to become law without his signature. The move highlights ongoing friction between legislative efforts to restrict foreign tech access and executive pushback over potential diplomatic and economic fallout.\nBackground: Lawmakers pushed for tighter chip controls to curb Beijing's military and commercial AI capabilities.\nBackground: The administration expressed concern that overly broad restrictions could harm bilateral economic ties.\nBackground: Allowing the bill to become law without a signature lets the president distance himself from the policy while keeping it active.\nPossible knock-on effect: Could prompt increased compliance burdens for US semiconductor and hardware manufacturers.\nPossible knock-on effect: May heighten diplomatic tensions between Washington and Beijing regarding tech supply chains.\n\nAI STORIES:\n- 2026 Was the Year That AI Changed Security Forever (source: Ars Technica)\n  Summary: A retrospective look at how artificial intelligence reshaped cybersecurity regimens throughout 2026, introducing both advanced defensive tools and novel attack vectors.\n  Background: Rapid adoption of generative models expanded the attack surface for enterprise networks.\n  Background: Security teams increasingly turned to automation to detect and mitigate threats in real time.\n  Possible knock-on effect: Likely to accelerate enterprise spending on AI-native security software.\n  Possible knock-on effect: May drive stricter regulatory requirements for autonomous vulnerability patching.\n- When OpenAI Ships Your Roadmap: 5 Lessons for AI Founders in 2027 (source: TechCrunch)\n  Summary: Venture capitalists and tech executives share strategic guidance for startups navigating market expansion by leading frontier labs like OpenAI and Anthropic.\n  Background: Major foundation model providers frequently expand their product suites into application layers.\n  Background: Early-stage startups face constant pressure to differentiate beyond wrapper software.\n  Possible knock-on effect: Could push founders to focus on hyper-niche enterprise workflows less vulnerable to platform encroachment.\n  Possible knock-on effect: May alter venture capital investment theses for early-stage software companies.\n- Can a Word-Guessing Game Keep AI Under Control? (source: TechCrunch)\n  Summary: Perplexity offers a new evaluation method to accurately measure frontier AI model capabilities, though researchers point out notable blind spots.\n  Background: Evaluating rapidly advancing frontier models remains a significant challenge for safety researchers.\n  Background: Industry stakeholders disagree on the reliability of automated benchmarking techniques.\n  Possible knock-on effect: Might lead to wider adoption of standardized capability benchmarks across labs.\n  Possible knock-on effect: Could encourage developers to refine safety testing methodologies ahead of new product releases.\n- The Year AI Broke Our Faith in the Written World (source: The Verge)\n  Summary: An examination of how widespread synthetic text has impacted publishing, literary prizes, and public trust in written media throughout 2026.\n  Background: Generative models made high-volume text creation cheap and ubiquitous across digital platforms.\n  Background: Publishers and literary institutions struggled to verify authorship and authenticity of submitted works.\n  Possible knock-on effect: Could spur demand for provenance tools and human-authored verification badges.\n  Possible knock-on effect: May alter how literary and journalistic awards vet submissions for AI assistance.\n- What Is a Token Factory? How It Works, Costs and Limits (source: MarkTechPost)\n  Summary: A breakdown of the physical and software infrastructure required to turn electrical power and prompts into high-volume AI tokens.\n  Background: Soaring demand for model inference has driven the commercialization of specialized GPU hosting and data centers.\n  Background: Operators face rising energy costs and hardware supply constraints.\n  Possible knock-on effect: Could increase competitive pressure on API pricing for developers.\n  Possible knock-on effect: May prompt data center operators to seek dedicated green energy sources.\n- What Is MCP? How It Works, What It Costs and Where It Fails (source: MarkTechPost)\n  Summary: An analysis of the Model Context Protocol, an open standard designed to connect AI applications to external tools and enterprise data sources.\n  Background: Fragmented tool integrations have long complicated enterprise deployment of AI agents.\n  Background: Standardization efforts aim to simplify how models interface with databases and software.\n  Possible knock-on effect: Likely to accelerate developer adoption of interoperable AI tooling.\n  Possible knock-on effect: May expose new security vulnerabilities at the intersection of model APIs and local data.\n\nISRAEL-IRAN-US CONFLICT STORIES (report neutrally; attribute disputed claims to their source rather than stating them as fact):\n- Iran Dismisses Leaked US Talks Proposal as Spin Before Another Attack (source: The Guardian)\n  Summary: Tehran dismissed a leaked three-week-old diplomatic letter from US officials as political maneuvering, pointing to recent US military strikes on Cuba as evidence of Washington's disregard for international law.\n  Background: The leak involved correspondence from US Vice President JD Vance and the Treasury Secretary regarding potential diplomatic engagement.\n  Background: Tensions between Washington and Tehran remain high amid broader regional conflicts.\n  Possible knock-on effect: Could reduce the likelihood of near-term bilateral talks between the US and Iran.\n  Possible knock-on effect: May lead to heightened security postures across Middle Eastern shipping lanes.\n- US Strikes Cuba Live: Havana Slams Imperial Aggression, Vows No Concessions (source: Al Jazeera)\n  Summary: Cuba severed diplomatic ties with the United States following US airstrikes on a Havana naval shipyard, with President Miguel Diaz-Canel stating the government would make no concessions under pressure.\n  Background: The Trump administration defended the pre-emptive airstrikes as a homeland security necessity under the Monroe Doctrine.\n  Background: Cuban officials and international legal experts condemned the operation as a violation of sovereignty.\n  Possible knock-on effect: Likely to provoke ongoing international protests and diplomatic condemnation.\n  Possible knock-on effect: Could severely disrupt regional stability and bilateral communications between Washington and Havana.\n";
+  let chatHistory = [];
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function appendChatMessage(role, text) {
+    const container = document.getElementById('chat-messages');
+    if (!container) return null;
+    const el = document.createElement('div');
+    el.className = 'chat-msg ' + role;
+    el.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+    container.appendChild(el);
+    container.scrollTop = container.scrollHeight;
+    return el;
+  }
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    if (!input) return;
+    const question = input.value.trim();
+    if (!question) return;
+
+    input.value = '';
+    input.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    appendChatMessage('user', question);
+    const thinkingEl = appendChatMessage('assistant', 'Thinking…');
+
+    const isFirstMessage = chatHistory.length === 0;
+    const messageText = isFirstMessage
+      ? "You are a helpful assistant embedded in a daily AI & Consulting newsletter page. " +
+        "Answer the reader's questions about today's stories in more depth than the newsletter " +
+        "itself, using the context below. If a question goes beyond what's in today's stories, " +
+        "say so briefly and answer from general knowledge if you reasonably can. Be concise but " +
+        "substantive, and stay neutral/objective on contested topics.\n\nTODAY'S STORIES:\n" +
+        CHAT_CONTEXT + "\n\nReader's question: " + question
+      : question;
+
+    chatHistory.push({ role: 'user', parts: [{ text: messageText }] });
+
+    try {
+      const response = await fetch(
+        CHAT_ENDPOINT,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: chatHistory })
+        }
+      );
+      const data = await response.json();
+      const reply = (data.candidates && data.candidates[0] && data.candidates[0].content &&
+                     data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+                     data.candidates[0].content.parts[0].text) ||
+                     "Sorry, I couldn't generate a response just then — try again?";
+      chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+      if (thinkingEl) {
+        thinkingEl.innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
+      }
+    } catch (err) {
+      if (thinkingEl) {
+        thinkingEl.innerHTML = "Couldn't reach the assistant just now — check your connection and try again.";
+      }
+      chatHistory.pop();
+    } finally {
+      input.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      input.focus();
+      const container = document.getElementById('chat-messages');
+      if (container) container.scrollTop = container.scrollHeight;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('chat-input');
+    if (input) {
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendChatMessage();
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
